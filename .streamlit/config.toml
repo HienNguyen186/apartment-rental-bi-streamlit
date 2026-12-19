@@ -1,0 +1,6 @@
+[server]
+maxMessageSize = 300
+
+[theme]
+base = "light"
+primaryColor = "#3b4cca"
