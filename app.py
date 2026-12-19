@@ -6,7 +6,6 @@ The dashboard is a React + ECharts app built to one self-contained HTML file
 from pathlib import Path
 
 import streamlit as st
-import streamlit.components.v1 as components
 
 st.set_page_config(page_title="Apartment Rental Analytics", page_icon="🏢", layout="wide",
                    initial_sidebar_state="collapsed")
@@ -23,9 +22,4 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
-@st.cache_resource
-def dashboard() -> str:
-    return (Path(__file__).parent / "dashboard.html").read_text(encoding="utf-8")
-
-
-components.html(dashboard(), height=900, scrolling=True)
+st.iframe(Path(__file__).parent / "dashboard.html", height=900)

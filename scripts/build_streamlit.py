@@ -11,7 +11,9 @@ js = js.replace('"./data/oof-distribution.png"', json.dumps(png))
 data = {n: json.loads((d/'data'/f'{n}.json').read_text(encoding='utf-8')) for n in ['listings','raw','experiments','holdout-diagnostics','oof-diagnostics']}
 blob = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 shim = ('<script>window.__RENT_DATA__=' + blob + ';(function(){var f=window.fetch;window.fetch=function(u,o){var m=String(u).match(/data\\/([\\w-]+)\\.json$/);'
-        'if(m&&window.__RENT_DATA__[m[1]])return Promise.resolve(new Response(JSON.stringify(window.__RENT_DATA__[m[1]]),{headers:{"Content-Type":"application/json"}}));return f(u,o)}})();</script>')
+        'if(m&&window.__RENT_DATA__[m[1]])return Promise.resolve(new Response(JSON.stringify(window.__RENT_DATA__[m[1]]),{headers:{"Content-Type":"application/json"}}));return f(u,o)}})();'
+        'document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href^=\\"#\\"]");'
+        'if(!a||a.getAttribute("href")==="#main")return;e.preventDefault();location.hash=a.getAttribute("href").slice(1)},true);</script>')
 html = re.sub(r'<script type="module" crossorigin src="[^"]+"></script>\s*', '', html)
 html = re.sub(r'<link rel="stylesheet" crossorigin href="[^"]+">', lambda m: '<style>' + css + '</style>', html)
 html = re.sub(r'<link rel="icon"[^>]*>', '', html)
